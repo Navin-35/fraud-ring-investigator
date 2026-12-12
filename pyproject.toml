@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraud-ring-investigator"
+version = "0.1.0"
+description = "Three-tier fraud ring detection and investigation platform on IEEE-CIS data."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyyaml==6.0.4",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+ml = [
+    "lightgbm",
+    "scikit-learn",
+    "pandas",
+    "polars",
+    "pyarrow",
+    "numpy",
+    "joblib",
+    "matplotlib",
+]
+graph = [
+    "torch",
+    "torch-geometric",
+]
+agent = [
+    "langgraph",
+    "langchain-core",
+    "langchain-google-genai",
+    "langchain-ollama",
+    "pydantic",
+]
+retrieval = [
+    "rank-bm25",
+    "sentence-transformers",
+    "qdrant-client",
+]
+api = [
+    "fastapi",
+    "uvicorn",
+    "sse-starlette",
+    "redis",
+    "httpx",
+]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+    "types-PyYAML==6.0.12.20261206",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_configs = true

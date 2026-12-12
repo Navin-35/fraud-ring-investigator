@@ -1,0 +1,43 @@
+# Data and model artifacts (never commit raw/processed datasets or model binaries)
+data/raw/
+data/processed/
+models/
+*.parquet
+*.pt
+*.pth
+*.bin
+*.joblib
+
+# Local secrets and virtual environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test, lint, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases and OS files
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
+
+# Always allow synthetic test fixtures
+!tests/fixtures/
+!tests/fixtures/**

@@ -1,0 +1,26 @@
+seed: 42
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  synthetic_rings: data/synthetic_rings
+  models: models
+  results: results
+  knowledge_base: knowledge_base
+  figures: docs/figures
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+cascade:
+  target_fpr: 0.01
+  tier2_fraction: 0.05
+  tier3_fraction: 0.01
+
+graph:
+  hub_cap_percentile: 99.5
+
+logging:
+  level: INFO
