@@ -1,0 +1,84 @@
+{
+  "stage": 1,
+  "name": "eda",
+  "created_at": "2026-12-12T20:46:10+05:30",
+  "git_commit": "1957750",
+  "seed": 42,
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "ram_gb": 15.65,
+    "gpu": null
+  },
+  "config": {
+    "seed": 42,
+    "paths": {
+      "raw_data": "data\\raw",
+      "processed_data": "data\\processed",
+      "synthetic_rings": "data\\synthetic_rings",
+      "models": "models",
+      "results": "results",
+      "knowledge_base": "knowledge_base",
+      "figures": "docs\\figures"
+    },
+    "split": {
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15
+    },
+    "cascade": {
+      "target_fpr": 0.01,
+      "tier2_fraction": 0.05,
+      "tier3_fraction": 0.01
+    },
+    "graph": {
+      "hub_cap_percentile": 99.5
+    },
+    "logging": {
+      "level": "INFO"
+    }
+  },
+  "metrics": {
+    "before_mb": 1848.1757,
+    "after_mb": 927.0525,
+    "reduction_pct": 49.84,
+    "total_rows": 590540,
+    "num_columns": 436,
+    "overall_fraud_rate": 0.03499,
+    "overall_identity_coverage": 0.244239,
+    "time_span_days": 182.0,
+    "cardinality": {
+      "card1": 13553,
+      "addr1": 332,
+      "P_emaildomain": 59,
+      "DeviceInfo": 1786
+    },
+    "missing": {
+      "overall_missing_pct": 44.87,
+      "cols_gt_50pct_missing": 214,
+      "cols_gt_90pct_missing": 12
+    },
+    "splits": {
+      "train": {
+        "rows": 413378,
+        "fraud_rate": 0.035169,
+        "identity_coverage": 0.265885,
+        "min_transaction_dt": 86400,
+        "max_transaction_dt": 10437996
+      },
+      "val": {
+        "rows": 88581,
+        "fraud_rate": 0.034341,
+        "identity_coverage": 0.17672,
+        "min_transaction_dt": 10438003,
+        "max_transaction_dt": 13151840
+      },
+      "test": {
+        "rows": 88581,
+        "fraud_rate": 0.034804,
+        "identity_coverage": 0.210745,
+        "min_transaction_dt": 13151880,
+        "max_transaction_dt": 15811131
+      }
+    }
+  }
+}

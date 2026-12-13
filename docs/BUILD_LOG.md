@@ -9,3 +9,13 @@
 - Issues and fixes: (1) `docs/BLUEPRINT.md` is missing, so Stage 0 layout and settings were derived from `docs/ROADMAP.md`. (2) Installed GNU `make` (`ezwinports.make` 4.4.1) via `winget` so `make setup`, `make test`, and `make lint` work directly on Windows (`Makefile` uses `OS=Windows_NT` detection for `.venv\Scripts\python.exe` and cross-platform Python cleanup). (3) Fixed two initial `mypy` errors in `src/fraud_ring/config.py` and `src/fraud_ring/utils/results.py`.
 - Library versions pinned today: `pydantic==2.14.4`, `pydantic-settings==2.16.4`, `pyyaml==6.0.4`, `python-dotenv==1.2.4`, `pytest==9.2.0`, `pytest-cov==7.1.0`, `ruff==0.17.7`, `mypy==2.4.1`, `types-PyYAML==6.0.12.20261206` (no `torch` or `torch-geometric` installed).
 - Next: Stage 1 — Data ingestion, memory optimization, and strict temporal split.
+
+## 2026-12-12 20:46 — Stage 01 — Data ingestion, memory optimization, and temporal split
+- Goal: Download IEEE-CIS training data via Kaggle token auth, downcast memory footprint, LEFT JOIN transaction and identity tables, split strictly 70/15/15 chronologically, and generate EDA metrics and plots.
+- Files changed: `pyproject.toml`, `Makefile`, `.gitignore`, `scripts/download_data.py`, `scripts/eda_report.py`, `src/fraud_ring/features/memory_optimizer.py`, `src/fraud_ring/data/ingest.py`, `src/fraud_ring/data/split.py`, `tests/__init__.py`, `tests/fixtures/__init__.py`, `tests/fixtures/synthetic_ieee_cis.py`, `tests/test_stage1_data.py`, `results/eda.json`, `docs/figures/01..05*.png`, `docs/RESULTS.md`, `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, `docs/stages/STAGE_01_data.md`.
+- Commands run: `make setup`, `make format`, `make test`, `make lint`, `make data`.
+- Tests: 14/14 passed (`tests/test_smoke.py` + `tests/test_stage1_data.py`).
+- Results (value + source file): `590,540` rows (`436` cols), memory `1848.18 MB -> 927.05 MB` (`49.84%` reduction), overall fraud rate `0.03499`, overall identity coverage `0.244239`, time span `182.0` days (`results/eda.json` and `data/processed/split_manifest.json`).
+- Issues and fixes: (1) `kaggle==2.2.5` fails on import without `six` (`ModuleNotFoundError`); added `six==1.17.0` to `data` extra in `pyproject.toml`. (2) Fixed pandas block-fragmentation `PerformanceWarning` in `ingest.py` and `memory_optimizer.py` by constructing the downcast `DataFrame` in one shot. (3) Excluded `tests/fixtures/__pycache__/` from `.gitignore` exception.
+- Library versions pinned today: `pandas==3.1.2`, `pyarrow==26.0.1`, `numpy==2.5.5`, `matplotlib==3.11.2`, `kaggle==2.2.5`, `six==1.17.0`.
+- Next: Stage 2 — Causal feature engineering pipeline.

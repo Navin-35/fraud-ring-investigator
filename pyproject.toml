@@ -16,6 +16,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+data = [
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "kaggle==2.2.5",
+    "six==1.17.0",
+]
 ml = [
     "lightgbm",
     "scikit-learn",
@@ -77,3 +85,7 @@ mypy_path = "src"
 disallow_untyped_defs = true
 warn_return_any = true
 warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["pandas.*", "pyarrow.*", "matplotlib.*", "kaggle.*"]
+ignore_missing_imports = true

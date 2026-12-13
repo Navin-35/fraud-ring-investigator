@@ -38,6 +38,8 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Always allow synthetic test fixtures
+# Always allow synthetic test fixtures (but still ignore Python caches inside them)
 !tests/fixtures/
 !tests/fixtures/**
+tests/fixtures/__pycache__/
+tests/fixtures/*.py[cod]

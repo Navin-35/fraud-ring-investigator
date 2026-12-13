@@ -1,4 +1,4 @@
-.PHONY: setup test lint format clean
+.PHONY: setup test lint format clean data
 
 ifeq ($(OS),Windows_NT)
     PYTHON := .venv\Scripts\python.exe
@@ -13,7 +13,13 @@ endif
 setup:
 	$(CREATE_VENV)
 	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install -e ".[dev]"
+	$(PYTHON) -m pip install -e ".[dev,data]"
+
+data:
+	$(PYTHON) scripts/download_data.py
+	$(PYTHON) -m fraud_ring.data.split
+	$(PYTHON) scripts/eda_report.py
+	$(PYTHON) scripts/update_results_md.py
 
 test:
 	$(PYTHON) -m pytest -q
