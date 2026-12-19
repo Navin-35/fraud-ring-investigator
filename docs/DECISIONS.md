@@ -59,3 +59,27 @@
 - Why: Preserves all 590,540 transactions while guaranteeing strict chronological separation between splits (`10437996 < 10438003` and `13151840 < 13151880`).
 - Consequences and risks: Split proportions may vary by a few rows around 70/15/15 when many transactions share a boundary timestamp (on IEEE-CIS, splits stayed at exact `0.70 / 0.15 / 0.15`).
 - When I would revisit it: If future datasets had massive timestamp buckets that skew split ratios substantially.
+
+## ADR-006: Grouped two-pointer sliding windows for strictly causal velocity features
+- Date: 2026-12-19
+- Context (what problem or constraint): Computing 1h, 24h, and 7d rolling sums, means, stds, and distinct partner counts (`card_distinct_devices_*`, `device_distinct_cards_*`) over 590,540 rows must exclude same-second events (`t_prev < t_curr`), avoid `numba` Python 3.13 compatibility risks, and run in under 5 minutes on a laptop.
+- Options considered (A, B, C):
+  - A: `polars` rolling expressions on time windows.
+  - B: `numba`-compiled loops over sorted arrays.
+  - C: Lexicographically sorted entity-group slices with a single-pass two-pointer sliding window + `Counter` processed in timestamp blocks.
+- Decision: Option C.
+- Why: Processing each unique-timestamp block `[idx : b_end]` before inserting that block into the active `1h`/`24h`/`7d` windows makes same-second exclusion exact by construction, matches the brute-force oracle test on 200 sampled rows, requires zero extra compiled dependencies beyond NumPy, and processed all 590,540 rows (full pipeline) in `146.214s` (`results/features_timing.json`).
+- Consequences and risks: Assumes the dataset fits in laptop RAM during the concatenated velocity pass (`~927 MB` input); would need chunked/out-of-core partitioning only for much larger datasets.
+- When I would revisit it: If row volume grows into tens of millions of transactions.
+
+## ADR-007: Separate raw composite entity strings for causal velocity from train-fitted key vocabularies
+- Date: 2026-12-19
+- Context (what problem or constraint): Unseen cards or devices appearing for the first time in `val` or `test` map to `-1` in a train-fitted vocabulary. Grouping velocity windows by that `-1` ID would merge unrelated unseen entities into one fake history bucket.
+- Options considered (A, B, C):
+  - A: Map `card_key` and `device_key` to train vocabularies first, then compute velocity features.
+  - B: Compute backward velocity features using deterministic row-level key strings (`card1|addr1|P_emaildomain` and `DeviceType|DeviceInfo|id_30|id_31`), and separately apply train-fitted vocabularies (`-1` for unseen) and frequency maps (`0.0` for unseen) inside `FeaturePipeline.transform()`.
+  - C: Fit entity key vocabularies on train+val+test.
+- Decision: Option B.
+- Why: Option A leaks unrelated unseen cards into one bucket; Option C leaks future vocabulary IDs. Option B keeps unseen val/test entities isolated for their own backward velocity while keeping all learned encodings strictly train-fitted.
+- Consequences and risks: Null `device_key` (when `has_identity == 0`) must remain `pd.NA` (`-1` factorized code) so non-identity rows never share a velocity group; enforced and tested.
+- When I would revisit it: Never for tabular velocity; graph construction in Stage 6 will apply its own train-fitted hub capping.

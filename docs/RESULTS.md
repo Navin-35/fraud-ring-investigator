@@ -35,3 +35,17 @@ Do not edit numbers by hand.
 | 1 | eda | `splits.val.rows` | 88581 | `eda.json` |
 | 1 | eda | `time_span_days` | 182 | `eda.json` |
 | 1 | eda | `total_rows` | 590540 | `eda.json` |
+| 2 | features_timing | `elapsed_seconds` | 87.695 | `features_timing.json` |
+| 2 | features_timing | `group_counts.basic` | 12 | `features_timing.json` |
+| 2 | features_timing | `group_counts.categorical` | 31 | `features_timing.json` |
+| 2 | features_timing | `group_counts.entity_keys` | 4 | `features_timing.json` |
+| 2 | features_timing | `group_counts.frequency` | 9 | `features_timing.json` |
+| 2 | features_timing | `group_counts.raw_numeric` | 400 | `features_timing.json` |
+| 2 | features_timing | `group_counts.velocity_card` | 16 | `features_timing.json` |
+| 2 | features_timing | `group_counts.velocity_device` | 14 | `features_timing.json` |
+| 2 | features_timing | `num_feature_columns` | 486 | `features_timing.json` |
+| 2 | features_timing | `rows_per_second` | 6734.02 | `features_timing.json` |
+| 2 | features_timing | `rows_test` | 88581 | `features_timing.json` |
+| 2 | features_timing | `rows_total` | 590540 | `features_timing.json` |
+| 2 | features_timing | `rows_train` | 413378 | `features_timing.json` |
+| 2 | features_timing | `rows_val` | 88581 | `features_timing.json` |

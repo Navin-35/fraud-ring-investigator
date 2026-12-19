@@ -1,4 +1,4 @@
-.PHONY: setup test lint format clean data
+.PHONY: setup test lint format clean data features
 
 ifeq ($(OS),Windows_NT)
     PYTHON := .venv\Scripts\python.exe
@@ -19,6 +19,10 @@ data:
 	$(PYTHON) scripts/download_data.py
 	$(PYTHON) -m fraud_ring.data.split
 	$(PYTHON) scripts/eda_report.py
+	$(PYTHON) scripts/update_results_md.py
+
+features:
+	$(PYTHON) scripts/build_features.py
 	$(PYTHON) scripts/update_results_md.py
 
 test:

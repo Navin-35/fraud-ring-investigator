@@ -19,3 +19,13 @@
 - Issues and fixes: (1) `kaggle==2.2.5` fails on import without `six` (`ModuleNotFoundError`); added `six==1.17.0` to `data` extra in `pyproject.toml`. (2) Fixed pandas block-fragmentation `PerformanceWarning` in `ingest.py` and `memory_optimizer.py` by constructing the downcast `DataFrame` in one shot. (3) Excluded `tests/fixtures/__pycache__/` from `.gitignore` exception.
 - Library versions pinned today: `pandas==3.1.2`, `pyarrow==26.0.1`, `numpy==2.5.5`, `matplotlib==3.11.2`, `kaggle==2.2.5`, `six==1.17.0`.
 - Next: Stage 2 — Causal feature engineering pipeline.
+
+## 2026-12-19 18:37 — Stage 02 — Causal feature pipeline
+- Goal: Build a leakage-safe `FeaturePipeline` computing basic features, deterministic entity keys, strictly backward-looking (`t_prev < t_curr`) card/device velocity features, train-only frequency/categorical encodings, and Parquet/manifest/timing outputs.
+- Files changed: `pyproject.toml`, `Makefile`, `src/fraud_ring/features/feature_pipeline.py`, `scripts/build_features.py`, `tests/test_stage2_features.py`, `results/features_timing.json`, `docs/RESULTS.md`, `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, `docs/stages/STAGE_02_features.md`.
+- Commands run: `make setup`, `make format`, `make test`, `make lint`, `make features`.
+- Tests: 20/20 passed (`tests/test_smoke.py` + `tests/test_stage1_data.py` + `tests/test_stage2_features.py`, including 200-row brute-force causal oracle).
+- Results (value + source file): `486` features across `590,540` rows (`413,378` train, `88,581` val, `88,581` test) built in `146.214s` (`4,038.87` rows/s) (`results/features_timing.json`).
+- Issues and fixes: (1) Added `joblib.*` to mypy `ignore_missing_imports` overrides in `pyproject.toml`. (2) Masked unseen categorical values with `pd.NA` prior to `pd.Categorical` to prevent `Pandas4Warning` on val/test. (3) Pre-extracted Python lists in the 200-row brute-force oracle test to avoid pandas `.iloc` overhead and handle `pd.NA` comparisons cleanly.
+- Library versions pinned today: `joblib==1.6.0`.
+- Next: Stage 3 — Tier 1 rule baseline, LightGBM training, calibration, and 1%-FPR threshold selection.

@@ -23,6 +23,7 @@ data = [
     "matplotlib==3.11.2",
     "kaggle==2.2.5",
     "six==1.17.0",
+    "joblib==1.6.0",
 ]
 ml = [
     "lightgbm",
@@ -87,5 +88,5 @@ warn_return_any = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["pandas.*", "pyarrow.*", "matplotlib.*", "kaggle.*"]
+module = ["pandas.*", "joblib.*"]
 ignore_missing_imports = true
