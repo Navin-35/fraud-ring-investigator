@@ -29,3 +29,13 @@
 - Issues and fixes: (1) Added `joblib.*` to mypy `ignore_missing_imports` overrides in `pyproject.toml`. (2) Masked unseen categorical values with `pd.NA` prior to `pd.Categorical` to prevent `Pandas4Warning` on val/test. (3) Pre-extracted Python lists in the 200-row brute-force oracle test to avoid pandas `.iloc` overhead and handle `pd.NA` comparisons cleanly.
 - Library versions pinned today: `joblib==1.6.0`.
 - Next: Stage 3 — Tier 1 rule baseline, LightGBM training, calibration, and 1%-FPR threshold selection.
+
+## 2026-12-30 18:31 — Stage 03 — Tier 1 rule baseline, LightGBM, calibration, and 1%-FPR thresholds
+- Goal: Implement a transparent rule baseline, train a class-weighted LightGBM model on Stage 2 causal features, calibrate probabilities on validation only, freeze `tau_fpr1` and `tau_gate` thresholds, and evaluate on the held-out future test split with 95% bootstrap CIs.
+- Files changed: `pyproject.toml`, `Makefile`, `src/fraud_ring/evaluation/metrics.py`, `src/fraud_ring/models/rules_baseline.py`, `src/fraud_ring/models/calibration.py`, `src/fraud_ring/models/lgbm_scorer.py`, `scripts/train_tier1.py`, `tests/test_stage3_tier1.py`, `results/lgbm_params.json`, `results/tier_thresholds.json`, `results/tier1_metrics.json`, `docs/figures/06..09*.png`, `docs/RESULTS.md`, `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, `docs/stages/STAGE_03_tier1.md`.
+- Commands run: `make setup`, `make format`, `make test`, `make lint`, `make tier1`.
+- Tests: 26/26 passed (`tests/test_smoke.py` + `tests/test_stage1_data.py` + `tests/test_stage2_features.py` + `tests/test_stage3_tier1.py`).
+- Results (value + source file): Test ROC-AUC: Rule baseline `0.642479` `[0.63334, 0.650961]`, LightGBM raw `0.90124` `[0.895291, 0.907141]`, LightGBM calibrated `0.90082` `[0.894752, 0.906959]`; Recall@1%FPR: raw `0.405449` `[0.385092, 0.422109]`, calibrated `0.388258` `[0.371303, 0.405232]`; frozen `tau_fpr1=0.355634` gave actual test FPR `0.008328`; frozen `tau_gate=0.12844` passed `0.0592` of test traffic capturing `0.582225` of all test fraud (`results/tier1_metrics.json`, `results/tier_thresholds.json`).
+- Issues and fixes: (1) Initial run stopped at `best_iteration=1` because `scale_pos_weight=27.43` raised unweighted val `binary_logloss`; fixed with `first_metric_only=True` (`ADR-008`), reaching `best_iteration=284`. (2) Fixed two minor mypy annotations in `rules_baseline.py` and `lgbm_scorer.py`.
+- Library versions pinned today: `lightgbm==4.7.0`, `scikit-learn==1.10.0`.
+- Next: Stage 4 — TreeSHAP explanations and single-row latency benchmarking.

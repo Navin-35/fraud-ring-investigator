@@ -83,3 +83,15 @@
 - Why: Option A leaks unrelated unseen cards into one bucket; Option C leaks future vocabulary IDs. Option B keeps unseen val/test entities isolated for their own backward velocity while keeping all learned encodings strictly train-fitted.
 - Consequences and risks: Null `device_key` (when `has_identity == 0`) must remain `pd.NA` (`-1` factorized code) so non-identity rows never share a velocity group; enforced and tested.
 - When I would revisit it: Never for tabular velocity; graph construction in Stage 6 will apply its own train-fitted hub capping.
+
+## ADR-008: Early stopping on `first_metric_only=True` (validation AUC) with `scale_pos_weight`
+- Date: 2026-12-30
+- Context (what problem or constraint): LightGBM trains with `scale_pos_weight = 27.43431` (computed from the imbalanced train split) and logs both `auc` and `binary_logloss`. By default, `lgb.early_stopping()` monitors *all* metrics and stops if *any* metric stops improving.
+- Options considered (A, B, C):
+  - A: Keep default `first_metric_only=False` and monitor both `auc` and `binary_logloss`.
+  - B: Set `first_metric_only=True` so early stopping monitors validation `auc` only, then repair probability scale using validation-only isotonic calibration.
+  - C: Remove `scale_pos_weight` and drop class weighting.
+- Decision: Option B.
+- Why: In the initial run with Option A, class weighting shifted raw predicted probabilities upward after tree 1, raising unweighted validation `binary_logloss` and causing early stopping at `best_iteration = 1` (test ROC-AUC `0.8275`, tied leaves giving `Recall@1%FPR = 0.0`). Switching to `first_metric_only=True` trained to `best_iteration = 284`, lifting held-out test ROC-AUC to `0.90124` (raw) / `0.90082` (calibrated) while keeping isotonic calibration for probability alignment.
+- Consequences and risks: Isotonic calibration introduces small flat step ties, slightly lowering calibrated `PR-AUC` (`0.50319 -> 0.487195`) and shifting actual test FPR at `tau_fpr1` to `0.008328` (vs target `0.01`). Both raw and calibrated metrics are logged transparently in `results/tier1_metrics.json`.
+- When I would revisit it: When comparing probability calibrators (Platt / temperature scaling vs isotonic) or optimizing directly for PR-AUC / focal loss.

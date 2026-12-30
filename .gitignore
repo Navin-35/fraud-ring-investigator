@@ -1,7 +1,7 @@
 # Data and model artifacts (never commit raw/processed datasets or model binaries)
 data/raw/
 data/processed/
-models/
+/models/
 *.parquet
 *.pt
 *.pth

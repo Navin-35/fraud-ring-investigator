@@ -25,6 +25,10 @@ data = [
     "six==1.17.0",
     "joblib==1.6.0",
 ]
+tier1 = [
+    "lightgbm==4.7.0",
+    "scikit-learn==1.10.0",
+]
 ml = [
     "lightgbm",
     "scikit-learn",
@@ -88,5 +92,5 @@ warn_return_any = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["pandas.*", "joblib.*"]
+module = ["pandas.*", "joblib.*", "lightgbm.*", "sklearn.*"]
 ignore_missing_imports = true

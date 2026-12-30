@@ -1,4 +1,4 @@
-.PHONY: setup test lint format clean data features
+.PHONY: setup test lint format clean data features tier1
 
 ifeq ($(OS),Windows_NT)
     PYTHON := .venv\Scripts\python.exe
@@ -13,7 +13,7 @@ endif
 setup:
 	$(CREATE_VENV)
 	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install -e ".[dev,data]"
+	$(PYTHON) -m pip install -e ".[dev,data,tier1]"
 
 data:
 	$(PYTHON) scripts/download_data.py
@@ -23,6 +23,10 @@ data:
 
 features:
 	$(PYTHON) scripts/build_features.py
+	$(PYTHON) scripts/update_results_md.py
+
+tier1:
+	$(PYTHON) scripts/train_tier1.py
 	$(PYTHON) scripts/update_results_md.py
 
 test:
