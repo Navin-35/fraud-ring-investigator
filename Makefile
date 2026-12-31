@@ -1,4 +1,4 @@
-.PHONY: setup test lint format clean data features tier1
+.PHONY: setup test lint format clean data features tier1 latency
 
 ifeq ($(OS),Windows_NT)
     PYTHON := .venv\Scripts\python.exe
@@ -27,6 +27,10 @@ features:
 
 tier1:
 	$(PYTHON) scripts/train_tier1.py
+	$(PYTHON) scripts/update_results_md.py
+
+latency:
+	$(PYTHON) scripts/benchmark_latency.py
 	$(PYTHON) scripts/update_results_md.py
 
 test:

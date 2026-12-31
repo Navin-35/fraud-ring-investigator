@@ -201,3 +201,33 @@ Do not edit numbers by hand.
 | 3 | tier_thresholds | `val_fpr_at_tau_fpr1` | 0.006629 | `tier_thresholds.json` |
 | 3 | tier_thresholds | `val_gate_fraud_recall` | 0.634451 | `tier_thresholds.json` |
 | 3 | tier_thresholds | `val_gate_traffic_share` | 0.055429 | `tier_thresholds.json` |
+| 4 | tier1_latency | `environment.cpu_model` | 13th Gen Intel(R) Core(TM) i5-13420H | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.lightgbm_version` | 4.7.0 | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.num_features` | 486 | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.num_threads` | 1 | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.num_trees` | 284 | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.numpy_version` | 2.5.5 | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.os` | Windows 11 (10.0.26300) | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.python_version` | 3.13.1 | `tier1_latency.json` |
+| 4 | tier1_latency | `environment.ram_gb` | 15.65 | `tier1_latency.json` |
+| 4 | tier1_latency | `meets_p95_target` | True | `tier1_latency.json` |
+| 4 | tier1_latency | `n_calls` | 20000 | `tier1_latency.json` |
+| 4 | tier1_latency | `n_warmup` | 500 | `tier1_latency.json` |
+| 4 | tier1_latency | `sample_flagged_explanation.calibrated_score` | 0.345912 | `tier1_latency.json` |
+| 4 | tier1_latency | `sample_flagged_explanation.tau_gate` | 0.12844 | `tier1_latency.json` |
+| 4 | tier1_latency | `sample_flagged_explanation.test_row_index` | 20 | `tier1_latency.json` |
+| 4 | tier1_latency | `sample_flagged_explanation.top_5_reasons` | [{'feature': 'V258', 'shap_value': 0.7938134397015907, 'feature_value': 2.0, 'direction': 'increases_risk', 'plain_name': 'Vesta engineered feature V258'}, {'feature': 'id_31', 'shap_value': 0.6652393367944294, 'feature_value': 51.0, 'direction': 'increases_risk', 'plain_name': 'Identity signal id_31'}, {'feature': 'card6', 'shap_value': 0.437881561344612, 'feature_value': 1.0, 'direction': 'increases_risk', 'plain_name': 'Card type (e.g., credit, debit)'}, {'feature': 'C13', 'shap_value': 0.28379910498965627, 'feature_value': 1.0, 'direction': 'increases_risk', 'plain_name': 'Vesta engineered feature C13'}, {'feature': 'P_emaildomain', 'shap_value': -0.22498997789416, 'feature_value': 19.0, 'direction': 'decreases_risk', 'plain_name': 'Purchaser email domain'}] | `tier1_latency.json` |
+| 4 | tier1_latency | `score_and_shap.max_ms` | 33.0781 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_and_shap.mean_ms` | 8.4153 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_and_shap.min_ms` | 7.8266 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_and_shap.p50_ms` | 8.2597 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_and_shap.p95_ms` | 9.2884 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_and_shap.p99_ms` | 10.9441 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_only.max_ms` | 33.2135 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_only.mean_ms` | 0.0913 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_only.min_ms` | 0.0497 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_only.p50_ms` | 0.081 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_only.p95_ms` | 0.1239 | `tier1_latency.json` |
+| 4 | tier1_latency | `score_only.p99_ms` | 0.2401 | `tier1_latency.json` |
+| 4 | tier1_latency | `single_row_vs_batch_max_abs_diff` | 0 | `tier1_latency.json` |
+| 4 | tier1_latency | `target_score_only_p95_ms` | 10 | `tier1_latency.json` |

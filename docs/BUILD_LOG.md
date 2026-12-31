@@ -39,3 +39,13 @@
 - Issues and fixes: (1) Initial run stopped at `best_iteration=1` because `scale_pos_weight=27.43` raised unweighted val `binary_logloss`; fixed with `first_metric_only=True` (`ADR-008`), reaching `best_iteration=284`. (2) Fixed two minor mypy annotations in `rules_baseline.py` and `lgbm_scorer.py`.
 - Library versions pinned today: `lightgbm==4.7.0`, `scikit-learn==1.10.0`.
 - Next: Stage 4 — TreeSHAP explanations and single-row latency benchmarking.
+
+## 2026-12-30 23:05 — Stage 04 — TreeSHAP explanations and single-row latency
+- Goal: Add plain-English native LightGBM TreeSHAP explanations gated behind `tau_gate`, optimize single-row scoring with contiguous `float32` numpy arrays and cached isotonic knot lookup, and benchmark 20,000 single-threaded calls on real test rows.
+- Files changed: `configs/feature_names.yaml`, `src/fraud_ring/models/lgbm_scorer.py`, `scripts/benchmark_latency.py`, `tests/test_stage4_shap_latency.py`, `Makefile`, `results/tier1_latency.json`, `README.md`, `docs/RESULTS.md`, `docs/DECISIONS.md`, `docs/BUILD_LOG.md`, `docs/stages/STAGE_04_shap_latency.md`.
+- Commands run: `make test`, `make lint`, `.venv\Scripts\python.exe scripts/benchmark_latency.py`, `.venv\Scripts\python.exe scripts/update_results_md.py`.
+- Tests: 31/31 passed (`tests/test_smoke.py` + `tests/test_stage1_data.py` + `tests/test_stage2_features.py` + `tests/test_stage3_tier1.py` + `tests/test_stage4_shap_latency.py`).
+- Results (value + source file): Score-only (single thread, 20,000 calls on `13th Gen Intel(R) Core(TM) i5-13420H`, 15.65 GB RAM): P50 `0.081` ms, P95 `0.1239` ms, P99 `0.2401` ms (target P95 < 10 ms met). Score+SHAP: P50 `8.2597` ms, P95 `9.2884` ms, P99 `10.9441` ms. Single-row float32 vs pandas batch max abs diff: `0.0` (`results/tier1_latency.json`).
+- Issues and fixes: (1) Fixed `get_logger` import name and default `config_path` in `scripts/benchmark_latency.py`. (2) Fixed 3 minor `ruff` line-length/unused-import findings. (3) Used `winreg` lookup on Windows to record the full CPU model string rather than generic family/stepping.
+- Library versions pinned today: None (reused `lightgbm==4.7.0`, `numpy==2.5.5`, `scikit-learn==1.10.0`).
+- Next: Milestone M1 (`m1-tier1`) reached. Next stage is Stage 5 — Synthetic fraud rings, benign look-alikes, and the golden evaluation set.

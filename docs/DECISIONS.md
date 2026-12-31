@@ -95,3 +95,15 @@
 - Why: In the initial run with Option A, class weighting shifted raw predicted probabilities upward after tree 1, raising unweighted validation `binary_logloss` and causing early stopping at `best_iteration = 1` (test ROC-AUC `0.8275`, tied leaves giving `Recall@1%FPR = 0.0`). Switching to `first_metric_only=True` trained to `best_iteration = 284`, lifting held-out test ROC-AUC to `0.90124` (raw) / `0.90082` (calibrated) while keeping isotonic calibration for probability alignment.
 - Consequences and risks: Isotonic calibration introduces small flat step ties, slightly lowering calibrated `PR-AUC` (`0.50319 -> 0.487195`) and shifting actual test FPR at `tau_fpr1` to `0.008328` (vs target `0.01`). Both raw and calibrated metrics are logged transparently in `results/tier1_metrics.json`.
 - When I would revisit it: When comparing probability calibrators (Platt / temperature scaling vs isotonic) or optimizing directly for PR-AUC / focal loss.
+
+## ADR-009: Native LightGBM TreeSHAP (`pred_contrib=True`), `float32` single-row path, and `tau_gate` explanation gating
+- Date: 2026-12-30
+- Context (what problem or constraint): Tier 1 must score every incoming payment under a 10 ms P95 budget on CPU while producing human-readable top-5 explanations for flagged transactions. Calling pandas or `shap.TreeExplainer` per row adds avoidable overhead and memory allocations.
+- Options considered (A, B, C):
+  - A: Use the external `shap` package (`shap.TreeExplainer`) on every transaction.
+  - B: Use LightGBM's native C++ `predict(pred_contrib=True)` (exact TreeSHAP), pass contiguous `np.float32` `(1, n_features)` arrays, cache `IsotonicRegression` `(X_thresholds_, y_thresholds_)` knots for `np.interp` scalar calibration, and compute SHAP strictly when `score > tau_gate`.
+  - C: Retrain a smaller LightGBM model upfront to reduce latency before measuring.
+- Decision: Option B.
+- Why: Requires zero extra dependencies, achieves `0.0` max absolute difference against pandas batch scoring, meets the 10 ms target by ~80x (score-only P95 `0.1239` ms on `13th Gen Intel(R) Core(TM) i5-13420H`), and avoids paying the ~100x SHAP cost (score+SHAP P50 `8.2597` ms, P95 `9.2884` ms) on ~94% of normal traffic (`results/tier1_latency.json`).
+- Consequences and risks: `score_row` expects categorical features encoded as their pandas category codes (`-1 -> NaN`) in `float32` numpy arrays. `explain_row` displays numeric codes for raw categorical columns unless decoded in a later API/UI layer (Stage 12+).
+- When I would revisit it: If Tier 1 switches to a non-LightGBM model family or if Tier 1 traffic requires batched/async GPU scoring.

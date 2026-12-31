@@ -1,0 +1,93 @@
+# Plain-English feature names for Tier 1 TreeSHAP explanations.
+# Anonymous IEEE-CIS columns fall back to `prefix_templates`.
+
+features:
+  # Basic engineered transaction features (Stage 2)
+  log1p_amt: "Log-transformed transaction amount"
+  amount_cents: "Cents portion of transaction amount"
+  tx_hour_sin: "Transaction time of day (sine cycle)"
+  tx_hour_cos: "Transaction time of day (cosine cycle)"
+  tx_dow_sin: "Transaction day of week (sine cycle)"
+  tx_dow_cos: "Transaction day of week (cosine cycle)"
+  email_match: "Whether purchaser and recipient email domains match"
+  has_identity: "Whether device/identity record is present"
+  missing_count_C: "Count of missing Vesta counting (C) features"
+  missing_count_D: "Count of missing Vesta time-delta (D) features"
+  missing_count_V: "Count of missing Vesta engineered (V) features"
+  missing_count_id: "Count of missing identity (id) features"
+
+  # Entity keys (encoded)
+  card_key: "Composite card identifier"
+  device_key: "Composite device identifier"
+  email_key: "Purchaser email domain entity"
+  addr_key: "Billing address region entity"
+
+  # Causal card velocity features (strictly earlier rows only)
+  card_tx_count_1h: "Card transactions in the past 1 hour"
+  card_amt_sum_1h: "Card total spend in the past 1 hour"
+  card_amt_mean_1h: "Card average amount in the past 1 hour"
+  card_amt_std_1h: "Card amount variation in the past 1 hour"
+  card_tx_count_24h: "Card transactions in the past 24 hours"
+  card_amt_sum_24h: "Card total spend in the past 24 hours"
+  card_amt_mean_24h: "Card average amount in the past 24 hours"
+  card_amt_std_24h: "Card amount variation in the past 24 hours"
+  card_tx_count_7d: "Card transactions in the past 7 days"
+  card_amt_sum_7d: "Card total spend in the past 7 days"
+  card_amt_mean_7d: "Card average amount in the past 7 days"
+  card_amt_std_7d: "Card amount variation in the past 7 days"
+  card_secs_since_prev_tx: "Seconds since this card's previous transaction"
+  card_distinct_devices_24h: "Distinct devices used by this card in the past 24 hours"
+  card_distinct_devices_7d: "Distinct devices used by this card in the past 7 days"
+  card_amt_zscore: "Amount anomaly z-score vs. card's past 7-day average"
+
+  # Causal device velocity features (strictly earlier rows only)
+  device_tx_count_1h: "Device transactions in the past 1 hour"
+  device_amt_sum_1h: "Device total spend in the past 1 hour"
+  device_amt_mean_1h: "Device average amount in the past 1 hour"
+  device_amt_std_1h: "Device amount variation in the past 1 hour"
+  device_tx_count_24h: "Device transactions in the past 24 hours"
+  device_amt_sum_24h: "Device total spend in the past 24 hours"
+  device_amt_mean_24h: "Device average amount in the past 24 hours"
+  device_amt_std_24h: "Device amount variation in the past 24 hours"
+  device_tx_count_7d: "Device transactions in the past 7 days"
+  device_amt_sum_7d: "Device total spend in the past 7 days"
+  device_amt_mean_7d: "Device average amount in the past 7 days"
+  device_amt_std_7d: "Device amount variation in the past 7 days"
+  device_distinct_cards_24h: "Distinct cards seen on this device in the past 24 hours"
+  device_distinct_cards_7d: "Distinct cards seen on this device in the past 7 days"
+
+  # Train-only frequency encodings
+  card1_freq: "Training frequency of primary card identifier (card1)"
+  addr1_freq: "Training frequency of billing region (addr1)"
+  P_emaildomain_freq: "Training frequency of purchaser email domain"
+  R_emaildomain_freq: "Training frequency of recipient email domain"
+  DeviceInfo_freq: "Training frequency of device model/info"
+  card_key_freq: "Training frequency of composite card key"
+  device_key_freq: "Training frequency of composite device key"
+  email_key_freq: "Training frequency of email entity"
+  addr_key_freq: "Training frequency of address entity"
+
+  # Raw IEEE-CIS categorical & numeric fields
+  ProductCD: "Product category code"
+  card4: "Card network (e.g., Visa, Mastercard)"
+  card6: "Card type (e.g., credit, debit)"
+  P_emaildomain: "Purchaser email domain"
+  R_emaildomain: "Recipient email domain"
+  DeviceType: "Device category (desktop or mobile)"
+  DeviceInfo: "Device hardware/browser description"
+  TransactionAmt: "Transaction amount (USD)"
+  card1: "Primary card issuer/account ID (card1)"
+  card2: "Card secondary bank code (card2)"
+  card3: "Card country code (card3)"
+  card5: "Card tertiary code (card5)"
+  addr1: "Billing region code (addr1)"
+  addr2: "Billing country code (addr2)"
+  dist1: "Distance metric between billing/mailing addresses (dist1)"
+  dist2: "Secondary distance metric (dist2)"
+
+prefix_templates:
+  C: "Vesta engineered feature {feature}"
+  V: "Vesta engineered feature {feature}"
+  D: "Vesta engineered time-delta feature {feature}"
+  M: "Vesta match flag {feature}"
+  id_: "Identity signal {feature}"
